@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07111d">
+  <title>SKYLINE 2189 — Restore the living city</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="A playable futuristic city restoration game"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skyline 2189 home"><span class="brand-mark">✳</span><span>SKYLINE <b>2189</b></span></a>
+      <div class="top-center"><span class="live-dot"></span> NEW YORK ECOSYSTEM <i>/</i> DISTRICT 07</div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+
+    <section class="mission-card" aria-label="Mission objectives">
+      <div class="eyebrow"><span class="eyebrow-icon">◈</span> CITY RESTORATION PROTOCOL <span class="status">ACTIVE</span></div>
+      <h1>Make room<br>for <em>life.</em></h1>
+      <p>Seed the skyline. Let the city breathe again.</p>
+      <div class="objectives" id="objectives"></div>
+      <div class="separator"></div>
+      <div class="pilot-row"><div class="pilot-icon">◉</div><div><b>ARIA-7</b><small>Autonomous garden courier</small></div><div class="signal"><i></i><i></i><i></i><i></i></div></div>
+    </section>
+
+    <div class="right-stack">
+      <div class="weather-card"><span class="weather-icon">☼</span><div><span class="eyebrow">LOCAL CONDITIONS</span><b>Golden hour <small>24°</small></b><span class="weather-sub">Wind ESE · 4 km/h</span></div></div>
+      <div class="map-card"><div class="map-heading"><span>FLIGHT PATH</span><span>SECTOR 07</span></div><canvas id="minimap" width="240" height="74"></canvas></div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="flight-stats"><div class="stat"><span class="stat-icon">⌖</span><div><small>ALTITUDE</small><b id="altitude">240 <small>m</small></b></div></div><div class="stat"><span class="stat-icon">ϟ</span><div><small>BATTERY</small><div class="battery"><span id="batteryFill"></span></div></div></div><div class="stat timer-stat"><span class="stat-icon">◷</span><div><small>DAYLIGHT LEFT</small><b id="clock">03:00</b></div></div></div>
+      <div class="controls-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span id="moveHint">FLY</span><span class="hint-divider"></span><span class="key wide">E</span><span id="interactHint">INTERACT / DRIVE</span><span class="hint-divider"></span><span class="key wide">SHIFT</span><span>BOOST</span></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="center-overlay" id="overlay">
+      <div class="overlay-panel">
+        <div class="overlay-symbol" id="overlaySymbol">✳</div>
+        <div class="eyebrow" id="overlayEyebrow">NEW YORK · 2189</div>
+        <h2 id="overlayTitle">A city can<br><em>grow again.</em></h2>
+        <p id="overlayText">The old city learned to live with the water. Now help it learn to live with nature.</p>
+        <div class="briefing"><span>YOUR MISSION</span><b>Collect seed capsules <i>→</i> plant living rooftops</b></div>
+        <button class="start-btn" id="startBtn">BEGIN FLIGHT <span>↗</span></button>
+        <div class="overlay-foot">WASD / ARROWS TO FLY OR DRIVE <span>·</span> E TO PLANT / ENTER / EXIT <span>·</span> SHIFT TO BOOST</div>
+      </div>
+    </div>
+
+    <nav class="touch-controls" aria-label="Touch flight controls">
+      <div class="dpad"><button data-dir="up" aria-label="Fly up">↑</button><button data-dir="left" aria-label="Fly left">←</button><button data-dir="down" aria-label="Fly down">↓</button><button data-dir="right" aria-label="Fly right">→</button></div>
+      <div class="touch-actions"><button id="touchBoost">BOOST</button><button id="touchPlant">INTERACT <span>E</span></button></div>
+    </nav>
+    <div class="location-tag"><span class="live-dot"></span><span id="location">HUDSON YARDS · EAST</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
